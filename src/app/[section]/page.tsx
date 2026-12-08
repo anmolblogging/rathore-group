@@ -15,13 +15,7 @@ import {
 } from "@/components/Sections";
 import { Stats } from "@/components/Home";
 import Contact from "@/components/Contact";
-import { company, projects } from "@/data/company";
-
-// Projects page figures come from the project list, so they stay right when a project is added.
-const valued = projects.filter((p) => p.value);
-const valuedTotal = valued
-  .reduce((sum, p) => sum + parseFloat(p.value!), 0)
-  .toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+import { company } from "@/data/company";
 const pages: Record<
   string,
   { label: string; title: string; description: string; image?: string }
@@ -42,8 +36,8 @@ const pages: Record<
   },
   projects: {
     label: "Our projects",
-    title: `${projects.length} public works projects.`,
-    description: `Filter by sector and status. ${valued.length} of them carry a documented value, totalling ₹${valuedTotal} Cr.`,
+    title: "Public works across India.",
+    description: "Completed and ongoing roads, water, buildings and waste projects. Filter by sector and status.",
     image: "/images/projects/sumdo-road.webp",
   },
   "our-presence": {

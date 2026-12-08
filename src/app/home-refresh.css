@@ -1622,3 +1622,108 @@ body *:not(svg):not(svg *):not(.prs-map *) { border-radius: 0 !important; }
 @media (hover: hover) and (pointer: fine) {
   .flip-card:is(:hover, :focus-within):not(.is-dismissed) .flip-front { opacity: 0; }
 }
+/* Equipment without a photo yet: a quiet navy panel with the crest */
+.eqb-media--empty { display: grid; place-items: center; padding-bottom: 150px; background: linear-gradient(180deg, #112c4d, #0a1a30); }
+.eqb-media--empty img { width: 96px; height: auto; opacity: .35; }
+@media (max-width: 700px) { .eqb-media--empty { padding-bottom: 0; } }
+
+/* ---------- Our leadership: the founder leads, the two directors follow ---------- */
+#main .ld-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: stretch; }
+#main .ld-lead { grid-column: 1 / span 8; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--c-navy); color: #fff; min-height: 480px; }
+#main .ld-lead-photo { position: relative; overflow: hidden; background: var(--c-navy-deep); }
+#main .ld-lead-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+#main .ld-lead-body { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: clamp(32px, 3.33vw, 56px); border-top: 2px solid var(--c-gold); }
+#main .ld-role { font: 600 11px/1.5 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--c-gold-text); }
+#main .ld-lead .ld-role { color: var(--c-gold); }
+#main .ld-lead h3 { margin: 0; font: 500 clamp(32px, 3vw, 48px)/1.08 var(--font-heading) !important; letter-spacing: -.04em; color: #fff !important; }
+#main .ld-lead p { margin: 0; max-width: 46ch; font: 400 16px/1.7 var(--font-body); color: #c9ced6; }
+#main .ld-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font: 600 14px/1 var(--font-body); color: #fff; text-decoration: underline 2px var(--c-gold); text-underline-offset: 6px; }
+#main .ld-link:hover { color: var(--c-gold); }
+#main .ld-team { grid-column: 9 / -1; display: grid; grid-template-rows: 1fr 1fr; gap: var(--grid-gap); }
+#main .ld-member { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px; background: var(--c-offwhite); }
+#main .ld-member-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-white); }
+#main .ld-member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+#main .ld-member-body { display: grid; gap: 8px; }
+#main .ld-member h3 { margin: 0; font: 500 clamp(18px, 1.4vw, 22px)/1.25 var(--font-heading) !important; letter-spacing: -.02em; color: var(--c-navy) !important; }
+#main .ld-member p { margin: 4px 0 0; font: 400 14px/1.6 var(--font-body); color: var(--c-ink-soft); }
+
+/* Leadership page: the founder runs full width, the directors sit side by side below */
+#main .ld-layout--full .ld-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 560px; }
+#main .ld-layout--full .ld-lead p { font-size: 18px; }
+#main .ld-layout--full .ld-team { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#main .ld-layout--full .ld-member { grid-template-columns: 160px minmax(0, 1fr); align-items: start; }
+
+@media (max-width: 1023px) {
+  #main .ld-lead, #main .ld-team { grid-column: 1 / -1; }
+  #main .ld-team { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 679px) {
+  #main .ld-lead, #main .ld-layout--full .ld-lead { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #main .ld-lead-photo { aspect-ratio: 4 / 5; }
+  #main .ld-team, #main .ld-layout--full .ld-team { grid-template-columns: minmax(0, 1fr); }
+  #main .ld-member, #main .ld-layout--full .ld-member { grid-template-columns: 88px minmax(0, 1fr); padding: 16px; }
+}
+#main .ld-member { background: var(--c-white); }
+#main .ld-member-photo { background: var(--c-offwhite); }
+#main .ld-layout--full .ld-member { background: var(--c-offwhite); }
+#main .ld-layout--full .ld-member-photo { background: var(--c-white); }
+
+/* Equipment panel: no blurred backdrop. The photo shows at its own 3:2 shape at every width
+   (nothing cropped), with the name and caption on a solid panel underneath. */
+.eqb-media-fill { display: none; }
+.eqb-stage { min-height: 0; display: flex; flex-direction: column; align-self: start; }
+.eqb-media { position: relative; inset: auto; aspect-ratio: 3 / 2 !important; }
+.eqb-media-photo { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 !important; object-fit: cover; filter: none; }
+.eqb-media--empty { padding-bottom: 0; }
+.eqb-caption { position: relative; padding: 28px clamp(24px, 3vw, 40px); background: var(--eqb-deep, #0a1a30); }
+/* Services index: four services sit two by two */
+@media (min-width: 761px) { #main .lg-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Capabilities page: jump bar, then one chapter per area with real projects ---------- */
+#main .cap-jump {
+  position: sticky; top: 64px; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 clamp(48px, 5vw, 80px); background: var(--c-white); border-top: 2px solid var(--c-gold);
+  box-shadow: 0 12px 24px -20px #0f244040;
+}
+#main .cap-jump a {
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px 0 0;
+  font: 500 16px/1.3 var(--font-heading); color: var(--c-navy); text-decoration: none;
+}
+#main .cap-jump a span { font: 600 11px/1 var(--font-body); letter-spacing: .16em; color: var(--c-gold-text); }
+#main .cap-jump a:hover { color: var(--c-gold-heading); }
+#main .cap-jump a:focus-visible { outline: 2px solid var(--c-navy); outline-offset: 2px; }
+#main .cap-chapter { scroll-margin-top: 150px; color: var(--c-navy); }
+#main .cap-chapter + .cap-chapter { margin-top: var(--section-pad); }
+#main .cap-chapter-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 32px; }
+#main .cap-num { font: 500 clamp(40px, 4vw, 64px)/1 var(--font-heading); letter-spacing: -.04em; color: var(--c-gold-heading); }
+#main .cap-chapter-head h2 { margin: 0; color: var(--c-navy) !important; }
+#main .cap-photo { position: relative; margin: 0; aspect-ratio: 21 / 9; overflow: hidden; background: var(--c-offwhite); }
+#main .cap-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#main .cap-photo figcaption {
+  position: absolute; left: 0; bottom: 0; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 16px; background: var(--c-navy); color: #fff; font: 500 13px/1.4 var(--font-body);
+}
+#main .cap-photo figcaption svg { color: var(--c-gold); }
+#main .cap-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); margin-top: clamp(32px, 3.33vw, 48px); }
+#main .cap-text { grid-column: 1 / span 7; }
+#main .cap-sub { margin: 0 0 16px; font: 500 clamp(22px, 1.9vw, 28px)/1.3 var(--font-heading); letter-spacing: -.02em; color: var(--c-navy); }
+#main .cap-text p:not(.cap-sub) { margin: 0; max-width: 60ch; font: 400 17px/1.7 var(--font-body); color: var(--c-ink-soft); }
+#main .cap-includes { grid-column: 9 / -1; }
+#main .cap-label { display: block; font: 600 11px/1.4 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--c-gold-text); }
+#main .cap-includes ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+#main .cap-includes li { display: flex; gap: 12px; align-items: baseline; font: 500 16px/1.45 var(--font-body); color: var(--c-navy); }
+#main .cap-includes li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--c-gold); transform: translateY(-2px); }
+#main .cap-work { margin-top: clamp(40px, 4.44vw, 64px); }
+#main .cap-work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; margin-bottom: 24px; }
+#main .cap-work .pj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+  #main .cap-text, #main .cap-includes { grid-column: 1 / -1; }
+  #main .cap-includes { margin-top: 32px; }
+  #main .cap-photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 767px) {
+  #main .cap-jump { top: 60px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .cap-jump a { min-height: 48px; font-size: 14px; }
+  #main .cap-work .pj-grid { grid-template-columns: minmax(0, 1fr); }
+  #main .cap-chapter-head { gap: 16px; }
+}

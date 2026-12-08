@@ -6,7 +6,7 @@ import { FinalCTA } from "@/components/Sections";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Infrastructure and civil construction, solar solutions, CCTV and security, asphalt and RMC plant, and exports.",
+    "Infrastructure and civil construction, solar solutions, CCTV and security, and asphalt and RMC plant.",
   alternates: { canonical: "/services/" },
 };
 export default function Page() {
@@ -14,8 +14,8 @@ export default function Page() {
     <>
       <PageHeading
         label="Services"
-        title="Construction, plant, solar, CCTV and exports."
-        description="Civil construction is our main business. We also run our own asphalt and concrete plants, and supply solar systems, CCTV and agricultural exports."
+        title="Construction, plant, solar and CCTV."
+        description="Civil construction is our main business. We also run our own asphalt and concrete plants, and supply solar systems and CCTV."
         image="/images/services/infrastructure.webp"
       />
       <ServicesIndex />

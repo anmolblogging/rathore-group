@@ -104,7 +104,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             <div className="sv-work-head">
               <h2 id="sv-work-title">Projects from this division</h2>
               <Link href="/projects/" className="underlined-link">
-                All {projects.length} projects <ArrowUpRight size={17} />
+                All projects <ArrowUpRight size={17} />
               </Link>
             </div>
             <ul className="pj-grid">

@@ -162,36 +162,6 @@ export const services: Service[] = [
     ],
     related: [{ label: "Our equipment bank", href: "/about/#equipment" }],
   },
-  {
-    slug: "exports",
-    nav: "Exports",
-    title: "Exports",
-    tagline: "Produce to Dubai, Singapore and Malaysia",
-    summary:
-      "Agricultural and food exports to the Middle East and South-East Asia through India's major ports.",
-    hero: "/images/services/exports-banner.webp",
-    intro: [
-      "Building on our success in infrastructure, the Group diversified into exports. We have around 500 acres of land in Rajasthan with major cultivation of wheat, barley, pulses and more, and tie-ups with farmers in Nashik, Devgadh and Rajasthan.",
-      "We source quality produce from local tied-up vendors and invest in agricultural land in Tamil Nadu, Nashik and other parts of India. Our connections with India's major ports let us export in large quantities.",
-      "Our operations aim to reach consumers in the best possible way while giving local farmers the right value for their produce.",
-    ],
-    blocks: [
-      {
-        title: "What we export",
-        items: [
-          "Fruits and vegetables",
-          "Spices",
-          "Pulses",
-          "Milk and milk products",
-          "Fuller's earth",
-        ],
-      },
-      {
-        title: "Where we export",
-        items: ["Dubai", "Maldives", "Sri Lanka", "Singapore", "Malaysia"],
-      },
-    ],
-  },
 ];
 
 export type Building = { name: string; image: string; status: "Ongoing" | "Completed" };

@@ -11,9 +11,6 @@ import {
   Plus,
   Minus,
   MapPin,
-  Building2,
-  Route,
-  Waves,
   Recycle,
   X,
   Check,
@@ -326,30 +323,17 @@ function FlipCard({
 }
 
 export function CapabilitiesSection({ full = false }: { full?: boolean }) {
-  const [active, setActive] = useState(0);
   const [openCard, setOpenCard] = useState<number | null>(null);
-  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const icons = [Building2, Route, Waves, Recycle];
-
-  // Activate whichever step crosses the middle band of the viewport.
-  useEffect(() => {
-    const steps = stepRefs.current.filter(Boolean) as HTMLLIElement[];
-    if (!steps.length) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    steps.forEach((step) => observer.observe(step));
-    return () => observer.disconnect();
-  }, []);
-
-  const goTo = (i: number) => {
-    setActive(i);
-    stepRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  // Capabilities page: each area lists real projects from its project-list sector.
+  const sectorOf: Record<string, string> = {
+    buildings: "Buildings",
+    roads: "Roads & transportation",
+    water: "Water infrastructure",
+    waste: "Waste & renewables",
+  };
+  const workFor = (id: string) => {
+    const inSector = projects.filter((p) => p.category === sectorOf[id]);
+    return [...inSector.filter((p) => p.image), ...inSector.filter((p) => !p.image)].slice(0, 3);
   };
 
   return (
@@ -370,8 +354,8 @@ export function CapabilitiesSection({ full = false }: { full?: boolean }) {
                 <span className="serif-accent">to waste plants.</span>
               </RevealText>
               <p className="home-head-text">
-                Roads make up 23 of the 51 projects on this site, water 11 and buildings 9.
-                Each card shows one of our projects.
+                Buildings, roads, water and waste, for municipal, state and national
+                clients. Each card shows one of our projects.
               </p>
             </div>
           </>
@@ -391,67 +375,60 @@ export function CapabilitiesSection({ full = false }: { full?: boolean }) {
           </ul>
         )}
         {full && (
-        <div className="expertise-process">
-          <div className="expertise-media" aria-hidden="true">
-            {capabilityProjects.map((project, i) => (
-              <figure key={project.image} className={`expertise-media-frame${active === i ? " is-active" : ""}`}>
-                <img src={project.image} alt="" loading="lazy" decoding="async" width="1000" height="850" />
-                <figcaption>
-                  <strong>{project.title}</strong>
-                  <span><MapPin size={14} />{project.location}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <ol className="expertise-steps" aria-label="Infrastructure capabilities">
+          <>
+            <nav className="cap-jump" aria-label="Capabilities on this page">
+              {capabilities.map((item) => (
+                <a key={item.id} href={`#${item.id}`}>
+                  <span>{item.number}</span>
+                  {item.title}
+                </a>
+              ))}
+            </nav>
             {capabilities.map((item, i) => {
-              const Icon = icons[i];
-              const project = capabilityProjects[i];
-              const isActive = active === i;
+              const photo = capabilityProjects[i];
+              const work = workFor(item.id);
               return (
-                <li
-                  key={item.id}
-                  id={item.id}
-                  ref={(el) => { stepRefs.current[i] = el; }}
-                  data-index={i}
-                  className={`expertise-step${isActive ? " is-active" : ""}${i < active ? " is-past" : ""}`}
-                >
-                  <div className="expertise-rail">
-                    <button
-                      type="button"
-                      className="expertise-node"
-                      onClick={() => goTo(i)}
-                      aria-label={`Show ${item.title}`}
-                      aria-current={isActive ? "step" : undefined}
-                    >
-                      <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                    </button>
+                <article className="cap-chapter" id={item.id} key={item.id} aria-labelledby={`${item.id}-title`}>
+                  <div className="cap-chapter-head">
+                    <span className="cap-num">{item.number}</span>
+                    <h2 id={`${item.id}-title`}>{item.title}</h2>
                   </div>
-                  <article className="expertise-card">
-                    <figure className="expertise-card-media">
-                      <img src={project.image} alt={`${project.title}, ${project.location}`} loading="lazy" decoding="async" width="1000" height="850" />
-                    </figure>
-                    <span className="expertise-card-number">{item.number}</span>
-                    <h3>{item.title}</h3>
-                    <p className="expertise-card-subtitle">{item.subtitle}</p>
-                    <p>{item.description}</p>
-                    <ul>
-                      {item.items.map((entry) => <li key={entry}><span aria-hidden="true" />{entry}</li>)}
-                    </ul>
-                    <Link
-                      href={full ? "/contact/" : `/capabilities/#${item.id}`}
-                      className="expertise-link"
-                    >
-                      {full ? "Discuss a project" : "Explore this capability"}
-                      <span><ArrowUpRight size={18} aria-hidden="true" /></span>
-                    </Link>
-                  </article>
-                </li>
+                  <figure className="cap-photo">
+                    <img src={photo.image} alt={`${photo.title}, ${photo.location}`} loading="lazy" decoding="async" width="1600" height="900" />
+                    <figcaption>
+                      <MapPin size={14} aria-hidden="true" />
+                      {photo.title}, {photo.location}
+                    </figcaption>
+                  </figure>
+                  <div className="cap-body">
+                    <div className="cap-text">
+                      <p className="cap-sub">{item.subtitle}</p>
+                      <p>{item.description}</p>
+                    </div>
+                    <div className="cap-includes">
+                      <span className="cap-label">Includes</span>
+                      <ul>
+                        {item.items.map((entry) => <li key={entry}>{entry}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                  {work.length > 0 && (
+                    <div className="cap-work">
+                      <div className="cap-work-head">
+                        <span className="cap-label">Selected {item.title.toLowerCase()} projects</span>
+                        <Link href={`/projects/?sector=${encodeURIComponent(sectorOf[item.id])}`} className="underlined-link">
+                          All {item.title.toLowerCase()} projects <ArrowUpRight size={17} />
+                        </Link>
+                      </div>
+                      <ul className="pj-grid">
+                        {work.map((p) => <ProjectTile project={p} key={p.slug} />)}
+                      </ul>
+                    </div>
+                  )}
+                </article>
               );
             })}
-          </ol>
-        </div>
+          </>
         )}
       </div>
     </section>
@@ -836,12 +813,7 @@ export function ProjectShowcase({ full = false }: { full?: boolean }) {
                 aria-selected={status === s}
                 onClick={() => changeStatus(s)}
               >
-                {s} projects{" "}
-                <span>
-                  {projects
-                    .filter((p) => p.status === s)
-                    .length}
-                </span>
+                {s} projects
               </button>
             ))}
           </div>
@@ -855,9 +827,6 @@ export function ProjectShowcase({ full = false }: { full?: boolean }) {
                   onClick={() => { setCategory(c); keepInUrl(status, c); }}
                 >
                   {c}
-                  <span>
-                    {projects.filter((p) => p.status === status && (c === "All sectors" || p.category === c)).length}
-                  </span>
                 </button>
               ))}
             </div>
@@ -883,7 +852,7 @@ export function ProjectShowcase({ full = false }: { full?: boolean }) {
         <>
         <h2 className="pj-sr" id="project-list-title">{status} projects</h2>
         <p className="pj-sr" aria-live="polite">
-          {filtered.length} {status.toLowerCase()} projects{category !== "All sectors" ? ` in ${category}` : ""}
+          Showing {status.toLowerCase()} projects{category !== "All sectors" ? ` in ${category}` : " in all sectors"}
         </p>
         <ul className="pj-grid container" aria-labelledby="project-list-title">
           {filtered.map((p) => <ProjectTile project={p} key={p.slug} />)}
@@ -1024,11 +993,6 @@ export function PresenceSection() {
   const region = regions[active];
   const list = projects.filter((p) => p.state === region.name);
   const pad = (n: number) => String(n).padStart(2, "0");
-  const countFor = (name: string) =>
-    projects.filter((p) => p.state === name).length;
-  const documented = projects.filter((p) =>
-    regions.some((r) => r.name === p.state),
-  ).length;
   return (
     <section
       className="presence-section prs section-pad"
@@ -1058,10 +1022,6 @@ export function PresenceSection() {
                 <dd>Regions</dd>
               </div>
               <div>
-                <dt>{pad(documented)}</dt>
-                <dd>Documented projects</dd>
-              </div>
-              <div>
                 <dt>Mumbai</dt>
                 <dd>Home base</dd>
               </div>
@@ -1078,10 +1038,6 @@ export function PresenceSection() {
                 <dd>Regions</dd>
               </div>
               <div>
-                <dt>{pad(documented)}</dt>
-                <dd>Documented projects</dd>
-              </div>
-              <div>
                 <dt>Mumbai</dt>
                 <dd>Home base</dd>
               </div>
@@ -1093,11 +1049,9 @@ export function PresenceSection() {
           <nav className="prs-list" aria-label="Explore project regions">
             <div className="prs-list-head" aria-hidden="true">
               <span>REGION</span>
-              <span>PROJECTS</span>
             </div>
             <ol>
               {regions.map((r, i) => {
-                const n = countFor(r.name);
                 return (
                   <li key={r.name}>
                     <button
@@ -1106,8 +1060,7 @@ export function PresenceSection() {
                     >
                       <span>{pad(i + 1)}</span>
                       <strong>{r.name}</strong>
-                      <em>{pad(n)}</em>
-                    </button>
+                        </button>
                   </li>
                 );
               })}
@@ -1162,7 +1115,7 @@ export function PresenceSection() {
                 )}
                 {list.length > 5 && (
                   <Link href="/projects/" className="prs-more">
-                    +{list.length - 5} more projects in {region.name}
+                    More projects in {region.name}
                     <span>
                       View all projects <ArrowUpRight size={14} aria-hidden="true" />
                     </span>
@@ -1183,7 +1136,7 @@ export function PresenceSection() {
 const strengths = [
   {
     icon: ShieldCheck,
-    title: "51 projects across seven sectors",
+    title: "Work across seven sectors",
     text: "Roads, water, buildings, waste, renewables, electrical and civil works for municipal, state and national clients.",
   },
   {
@@ -1268,10 +1221,16 @@ export function EquipmentSection() {
           </div>
           <figure className="eqb-stage">
             {/* Photos vary wildly in ratio/size: a blurred cover fill sits behind the uncropped photo. */}
-            <div className="eqb-media" key={current.image}>
-              <img className="eqb-media-fill" src={current.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-              <img className="eqb-media-photo" src={current.image} alt={`${current.name}, equipment photograph from the 2026 corporate profile`} loading="lazy" decoding="async" />
-            </div>
+            {current.image ? (
+              <div className="eqb-media" key={current.image}>
+                <img className="eqb-media-fill" src={current.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                <img className="eqb-media-photo" src={current.image} alt={current.illustration ? `${current.name}, illustrative image` : `${current.name}, equipment photograph from the 2026 corporate profile`} loading="lazy" decoding="async" />
+              </div>
+            ) : (
+              <div className="eqb-media eqb-media--empty" key={current.name} aria-hidden="true">
+                <img src="/images/crest.webp" alt="" width="273" height="288" />
+              </div>
+            )}
             <figcaption className="eqb-caption">
               <div className="eqb-caption-copy" key={current.name}>
                 <h3>{current.name}</h3>
@@ -1322,52 +1281,39 @@ export function LeadershipSection({ full = false }: { full?: boolean }) {
             </div>
           </>
         )}
-        {full ? (
-          <div className="leadership-portraits">
-            {leadership.map((leader) => (
-              <article key={leader.name}>
-                <div className="leader-portrait">
-                  <img
-                    src={leader.photo}
-                    alt={leader.name}
-                    loading="lazy" decoding="async"
-                    width="500"
-                    height="650"
-                  />
-                </div>
-                <RevealText as="h3">{leader.name}</RevealText>
-                <span className="leader-role">{leader.role}</span>
+        <div className={`ld-layout${full ? " ld-layout--full" : ""}`}>
+          {leadership.slice(0, 1).map((leader) => (
+            <article className="ld-lead" key={leader.name}>
+              <div className="ld-lead-photo">
+                <img src={leader.photo} alt={leader.name} loading="lazy" decoding="async" width="500" height="650" />
+              </div>
+              <div className="ld-lead-body">
+                <span className="ld-role">{leader.role}</span>
+                <h3>{leader.name}</h3>
                 <p>{leader.note}</p>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="leader-board">
-            {leadership.map((leader, i) => (
-              <article className="leader-card" key={leader.name}>
-                <div className="leader-portrait">
-                  <img
-                    src={leader.photo}
-                    alt={leader.name}
-                    loading="lazy" decoding="async"
-                    width="160"
-                    height="200"
-                  />
-                </div>
-                <div className="leader-card-body">
-                  <span className="leader-card-index" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="leader-role">{leader.role}</span>
-                  <h3>{leader.name}</h3>
-                  <Link href="/leadership/" className="leader-card-link">
-                    View profile <ArrowUpRight size={14} aria-hidden="true" />
+                {!full && (
+                  <Link href="/leadership/" className="ld-link">
+                    View profile <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
+                )}
+              </div>
+            </article>
+          ))}
+          <div className="ld-team">
+            {leadership.slice(1).map((leader) => (
+              <article className="ld-member" key={leader.name}>
+                <div className="ld-member-photo">
+                  <img src={leader.photo} alt={leader.name} loading="lazy" decoding="async" width="240" height="300" />
+                </div>
+                <div className="ld-member-body">
+                  <span className="ld-role">{leader.role}</span>
+                  <h3>{leader.name}</h3>
+                  {full && <p>{leader.note}</p>}
                 </div>
               </article>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

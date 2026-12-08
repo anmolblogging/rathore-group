@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import ScrollJourney from "./ScrollJourney";
 import ClientMarquee from "./ClientMarquee";
 import RevealText from "./RevealText";
-import { projects } from "@/data/company";
 
-// At a glance: the ongoing count comes from the project list, so it matches the Projects page.
 const glance: { value: number; prefix?: string; suffix?: string; unit?: string; label: string }[] = [
   // Company total supplied by Rathore Group; it includes projects not listed on this site.
   { value: 3000, prefix: "₹", suffix: "+", unit: "Cr", label: "Value of projects executed" },
@@ -13,7 +11,6 @@ const glance: { value: number; prefix?: string; suffix?: string; unit?: string; 
   // Company totals supplied by Rathore Group.
   { value: 100, suffix: "+", label: "Institutional clients" },
   { value: 100, suffix: "+", label: "Team members" },
-  { value: projects.filter((p) => p.status === "Ongoing").length, label: "Projects under way" },
 ];
 import {
   AboutSection,

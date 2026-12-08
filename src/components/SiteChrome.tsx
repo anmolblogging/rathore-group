@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowUp, ChevronDown, Mail, Phone, X } from "lucide-react";
-import { company, projects } from "@/data/company";
-import { services, governmentBuildings, investorGroups } from "@/data/legacy";
+import { company } from "@/data/company";
+import { services, investorGroups } from "@/data/legacy";
 import { usePathname } from "next/navigation";
 import RevealText from "./RevealText";
 
@@ -25,7 +25,6 @@ function announceStatus(status: string) {
 }
 type NavChild = { label: string; href: string; count?: number; status?: string };
 type NavItem = { key: string; label: string; href: string; children?: NavChild[] };
-const countOf = (s: string) => projects.filter((p) => p.status === s).length;
 /** Same top-level structure as the previous website: About, Services, Projects, Clientele, Investors (construction only: real estate gets its own website). */
 const navItems: NavItem[] = [
   {
@@ -43,9 +42,9 @@ const navItems: NavItem[] = [
     label: "Projects",
     href: "/projects/",
     children: [
-      { label: "Ongoing projects", href: "/projects/#ongoing", count: countOf("Ongoing"), status: "Ongoing" },
-      { label: "Completed projects", href: "/projects/#completed", count: countOf("Completed"), status: "Completed" },
-      { label: "Government buildings", href: "/projects/buildings/", count: governmentBuildings.length },
+      { label: "Ongoing projects", href: "/projects/#ongoing", status: "Ongoing" },
+      { label: "Completed projects", href: "/projects/#completed", status: "Completed" },
+      { label: "Government buildings", href: "/projects/buildings/" },
     ],
   },
   {

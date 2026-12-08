@@ -37,7 +37,7 @@ export const capabilities = [
     title: "Roads & transportation",
     subtitle: "City roads in Thane to mountain roads in Ladakh.",
     description:
-      "Road widening in Thane, the Western Express Highway in Mumbai, ₹92.65 Cr of roads in Jammu & Kashmir and two roads in Ladakh.",
+      "Road widening in Thane, the Western Express Highway in Mumbai, ₹92.65 Cr of roads in Jammu & Kashmir and roads in Ladakh.",
     items: [
       "Road construction",
       "Bridges & flyovers",
@@ -812,66 +812,110 @@ export const leadership = [
     photo: "/images/leadership/ajaypalsingh.webp",
   },
 ];
-export const equipment = [
+/** Equipment bank. Items without an image show a plain panel until a photo is added.
+ * `illustration` marks images generated for the site rather than photographed. */
+export const equipment: { image?: string; name: string; description: string; illustration?: boolean }[] = [
   {
     image: "/images/equipment/dumper.webp",
+    illustration: true,
     name: "Dumper / Tipper",
     description: "Bulk material transport across construction sites.",
   },
   {
     image: "/images/equipment/transit-mixer.webp",
+    illustration: true,
     name: "Transit Mixer",
     description: "Concrete transportation for on-site delivery.",
   },
   {
     image: "/images/equipment/rmc-plant.webp",
+    illustration: true,
     name: "RMC Plant",
     description: "Ready-mix concrete production for construction.",
   },
   {
     image: "/images/equipment/piling-machine.webp",
+    illustration: true,
     name: "Piling Machine",
     description: "Deep-foundation construction and ground engineering.",
   },
   {
     image: "/images/equipment/asphalt-plant.webp",
+    illustration: true,
     name: "Asphalt Plant",
     description: "Asphalt production for road construction.",
   },
   {
     image: "/images/equipment/mobile-crane.webp",
+    illustration: true,
     name: "Tyre Mount Crane",
     description: "Mobile lifting and site material handling.",
   },
   {
     image: "/images/equipment/mastic-cooker.webp",
+    illustration: true,
     name: "Mastic Cooker",
     description: "Mastic asphalt preparation for surfacing works.",
   },
   {
     image: "/images/equipment/compactor.webp",
+    illustration: true,
     name: "Large Compactor",
     description: "Compaction for stable road and earthwork layers.",
   },
   {
     image: "/images/equipment/sensor-paver.webp",
+    illustration: true,
     name: "Sensor Paver",
     description: "Controlled paving for consistent road surfaces.",
   },
   {
     image: "/images/equipment/milling-machine.webp",
+    illustration: true,
     name: "Wirtgen Milling Machine",
     description: "Road-surface milling and pavement preparation.",
   },
   {
     image: "/images/equipment/cement-spreader.webp",
+    illustration: true,
     name: "PLC Controlled Cement Spreader",
     description: "Controlled cement application for soil stabilization.",
   },
   {
     image: "/images/equipment/fdr.webp",
+    illustration: true,
     name: "Wirtgen FDR",
     description: "Full-depth reclamation for pavement rehabilitation.",
+  },
+  {
+    image: "/images/equipment/motor-grader.webp",
+    illustration: true,
+    name: "Motor Grader",
+    description: "Grading and levelling of subgrade and granular layers.",
+  },
+  {
+    image: "/images/equipment/rollers.webp",
+    illustration: true,
+    name: "Vibratory, Tandem & Pneumatic Tyre Rollers",
+    description: "Compaction of soil, aggregate and asphalt layers.",
+  },
+  {
+    image: "/images/equipment/bitumen-sprayer.webp",
+    illustration: true,
+    name: "Bitumen Sprayer & Tanker",
+    description: "Bitumen transport and spraying of prime and tack coats.",
+  },
+  {
+    image: "/images/equipment/water-tanker.webp",
+    illustration: true,
+    name: "Water Tanker",
+    description: "Water supply for compaction, curing and dust control on site.",
+  },
+  {
+    image: "/images/equipment/excavator.webp",
+    illustration: true,
+    name: "Excavator & Trencher",
+    description: "Excavation and trenching for earthworks, pipelines and drains.",
   },
 ];
 export const groupCompanies = [

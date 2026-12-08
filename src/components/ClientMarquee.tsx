@@ -15,8 +15,8 @@ export default function ClientMarquee() {
             <span className="serif-accent">from Thane to Jodhpur.</span>
           </h2>
           <p className="home-head-text">
-            Thane Municipal Corporation is the client on 10 of the projects listed on this site,
-            the Municipal Corporation of Greater Mumbai on 5 and MMRDA on 3.
+            Our most frequent clients are Thane Municipal Corporation, the Municipal
+            Corporation of Greater Mumbai and MMRDA.
           </p>
         </div>
       </div>
