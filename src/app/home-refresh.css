@@ -1605,3 +1605,20 @@ body *:not(svg):not(svg *):not(.prs-map *) { border-radius: 0 !important; }
 ) { border-top: 0; border-bottom: 0; border-left: 0; }
 #main :is(.presence-section, .final-cta) { border-top: 0; border-bottom: 0; }
 #main .leader-card { border-color: transparent; }
+
+/* What we build: no flip. The details fade in over the photo on hover, keyboard focus or tap. */
+.flip-card-inner { transform: none !important; transition: none; transform-style: flat; }
+.flip-face { -webkit-backface-visibility: visible; backface-visibility: visible; }
+.flip-back { transform: none; opacity: 0; pointer-events: none; transition: opacity .25s var(--ease-sharp); }
+.flip-card.is-flipped:not(.is-dismissed) .flip-back { opacity: 1; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:is(:hover, :focus-within):not(.is-dismissed) .flip-back { opacity: 1; pointer-events: auto; }
+}
+.flip-card.is-dismissed .flip-back { opacity: 0 !important; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .flip-back { transition: none !important; } }
+.flip-back { z-index: 2; }
+.flip-front { transition: opacity .25s var(--ease-sharp); }
+.flip-card.is-flipped:not(.is-dismissed) .flip-front { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:is(:hover, :focus-within):not(.is-dismissed) .flip-front { opacity: 0; }
+}

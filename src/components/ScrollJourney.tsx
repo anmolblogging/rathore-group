@@ -13,7 +13,7 @@ import TunnelHero from "./TunnelHero";
  * - "tunnel": a wireframe tunnel with chapter video cards flying out of its depth (TunnelHero);
  * - "layers": a road cross-section built layer by layer as you scroll (RoadLayers);
  * - "film": the scroll-scrubbed hero video (hero section 3, all-keyframe, no audio), with
- *   numbered "mission file" titles that decode from scrambled letters per chapter;
+ *   numbered "mission file" titles per chapter;
  * - "construction": the scroll-driven 3D build (ConstructionScene).
  * Flip this to switch between them.
  */
@@ -23,41 +23,41 @@ const ConstructionScene = dynamic(() => import("./ConstructionScene"), { ssr: fa
 const chapters = [
   {
     label: "The vision",
-    eyebrow: "R & B INFRA PROJECT LIMITED. SINCE 1994.",
-    first: "ROADS, WATER, HOSPITALS",
-    second: "FROM MUMBAI TO LADAKH.",
-    text: "Public infrastructure for municipal corporations, state boards and national agencies across India.",
+    eyebrow: "ENGINEERING INDIA. SINCE 1994.",
+    first: "WHERE VISION",
+    second: "BECOMES LEGACY.",
+    text: "We build the infrastructure that moves a nation forward.",
     position: "start",
   },
   {
     label: "The connection",
     eyebrow: "01 / ROADS, BRIDGES & CONNECTIONS",
-    first: "ROADS FROM THANE",
-    second: "TO PANGONG LAKE.",
-    text: "Road widening in Thane, the Western Express Highway in Mumbai, NH-244 in Jammu & Kashmir and the Lukung-Chartse road in Ladakh.",
+    first: "DISTANCE.",
+    second: "REDEFINED.",
+    text: "Connecting communities. Opening possibilities.",
     position: "start",
   },
   {
     label: "The purpose",
-    eyebrow: "02 / THREE DISCIPLINES",
-    first: "CIVIL, MECHANICAL",
-    second: "AND ELECTRICAL.",
-    text: "Storm water drains and solid waste vehicles for MCGM, and electrical supply and erection in Bundi, Rajasthan.",
+    eyebrow: "02 / ENGINEERING WITH PURPOSE",
+    first: "BUILT WITH",
+    second: "PURPOSE.",
+    text: "Precision in every detail. People at the heart of every decision.",
     position: "end",
   },
   {
     label: "The future",
-    eyebrow: "03 / PLANT AND EQUIPMENT",
-    first: "OUR OWN ASPHALT",
-    second: "AND CONCRETE PLANTS.",
-    text: "A 120 TPH hot mix asphalt plant, a CP-45 ready mix concrete plant, and our own pavers, compactors and milling machines.",
+    eyebrow: "03 / QUALITY. SAFETY. RESPONSIBILITY.",
+    first: "PROGRESS.",
+    second: "WITH RESPONSIBILITY.",
+    text: "Creating lasting value for communities and generations to come.",
     position: "start",
   },
   {
     label: "The legacy",
-    eyebrow: "FOUR AREAS OF WORK",
-    first: "BUILDINGS, ROADS,",
-    second: "WATER AND WASTE.",
+    eyebrow: "FOUR CAPABILITIES. ONE COMMITMENT.",
+    first: "BUILDING A LEGACY.",
+    second: "ENGINEERING THE FUTURE.",
     text: "Rathore Group / R & B Infra Project Limited",
     position: "center",
   },
@@ -118,33 +118,6 @@ function placeRoad(root: HTMLElement, p: number) {
     }
   });
 }
-const GLYPHS = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789#/=<>_";
-/** Decodes each span's data-text from scrambled glyphs, left to right (~0.5s). Returns a cancel. */
-function scramble(spans: (HTMLSpanElement | null)[]) {
-  const finals = spans.map(el => el?.dataset.text || "");
-  const start = performance.now();
-  let raf = 0;
-  const step = (now: number) => {
-    const t = (now - start) / 520;
-    spans.forEach((el, k) => {
-      if (!el) return;
-      const text = finals[k];
-      let out = "";
-      for (let c = 0; c < text.length; c++) {
-        const reveal = (c / Math.max(1, text.length)) * 0.7 + k * 0.15;
-        out += text[c] === " " || t >= reveal ? text[c] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      if (el.textContent !== out) el.textContent = out;
-    });
-    if (t < 1.2) raf = requestAnimationFrame(step);
-    else spans.forEach((el, k) => el && el.textContent !== finals[k] && (el.textContent = finals[k]));
-  };
-  raf = requestAnimationFrame(step);
-  return () => {
-    cancelAnimationFrame(raf);
-    spans.forEach((el, k) => el && (el.textContent = finals[k]));
-  };
-}
 type LoadState = "ready" | "loading" | "error";
 
 export default function ScrollJourney() {
@@ -155,18 +128,6 @@ export default function ScrollJourney() {
   const jump = useRef<(progress: number) => void>(() => {});
   const [chapter, setChapter] = useState(0);
   const copies = useRef<(HTMLDivElement | null)[]>([]);
-  const titleSpans = useRef<(HTMLSpanElement | null)[][]>([]);
-  const firstChapter = useRef(true);
-  // Film hero: the incoming chapter's title decodes from scrambled letters (not on first load).
-  useEffect(() => {
-    if (HERO_MODE !== "film") return;
-    if (firstChapter.current) {
-      firstChapter.current = false;
-      return;
-    }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    return scramble(titleSpans.current[chapter] || []);
-  }, [chapter]);
   const activeChapter = useRef(0);
   const tunnelChapter = useCallback((index: number) => {
     activeChapter.current = index;
@@ -469,8 +430,6 @@ export default function ScrollJourney() {
                   <span
                     key={k}
                     aria-hidden="true"
-                    data-text={line}
-                    ref={el => { (titleSpans.current[i] ||= [])[k] = el; }}
                   >
                     {line}
                   </span>
