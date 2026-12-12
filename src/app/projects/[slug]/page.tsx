@@ -6,6 +6,7 @@ import { projects } from "@/data/company";
 import { PageHeading } from "@/components/SiteChrome";
 import { FinalCTA, SectionLabel } from "@/components/Sections";
 import ProjectTile, { projectImage } from "@/components/ProjectTile";
+import { projectGallery } from "@/data/gallery";
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -67,6 +68,25 @@ export default async function Page({
           </dl>
         </div>
       </section>
+      {projectGallery[p.slug] && (
+        <section className="pj-gallery-section" aria-labelledby="pj-gallery-title">
+          <div className="container">
+            <div className="pj-gallery-head">
+              <h2 id="pj-gallery-title">From the site</h2>
+              <p>Photographs from the {p.title} site.</p>
+            </div>
+            <ul className="pj-gallery">
+              {projectGallery[p.slug].map((src) => (
+                <li key={src}>
+                  <a href={src} target="_blank" rel="noopener">
+                    <img src={src} alt={`${p.title}, site photograph`} loading="lazy" decoding="async" width="1200" height="900" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
       <section className="pj-related" aria-labelledby="pj-related-title">
         <div className="container">
           <SectionLabel>More work</SectionLabel>

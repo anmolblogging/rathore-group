@@ -272,8 +272,8 @@ export const projects: Project[] = [
     category: "Buildings",
     status: "Ongoing",
     description: "Guest house facilities serving the Roha industrial area.",
-    image: "/images/projects/roha-guest-house.webp",
-    imageNote: "Project photograph from the 2026 company profile",
+    image: "/images/projects/site/roha-guest-house-01.webp",
+    imageNote: "Site photograph, 2026",
   },
   {
     slug: "amrut-water",

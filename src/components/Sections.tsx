@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PresenceMap from "./PresenceMap";
 import ProjectTile, { sectorImages } from "./ProjectTile";
+import { siteGallery } from "@/data/gallery";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -857,6 +858,21 @@ export function ProjectShowcase({ full = false }: { full?: boolean }) {
         <ul className="pj-grid container" aria-labelledby="project-list-title">
           {filtered.map((p) => <ProjectTile project={p} key={p.slug} />)}
         </ul>
+        <div className="container pj-gallery-section pj-gallery-section--list">
+          <div className="pj-gallery-head">
+            <h2 id="site-gallery-title">More from our sites</h2>
+            <p>Photographs from our work sites across India.</p>
+          </div>
+          <ul className="pj-gallery" aria-labelledby="site-gallery-title">
+            {siteGallery.map((src) => (
+              <li key={src}>
+                <a href={src} target="_blank" rel="noopener">
+                  <img src={src} alt="Rathore Group site photograph" loading="lazy" decoding="async" width="1200" height="900" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         </>
       ) : (
       <div
